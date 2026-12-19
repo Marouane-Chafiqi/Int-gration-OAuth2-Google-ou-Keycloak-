@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Profil Utilisateur</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="box">
+    <h2>Profil utilisateur</h2>
+    <img class="avatar" th:if="${picture != null}" th:src="${picture}" width="100" alt="Photo de profil"/>
+    <p><strong>Nom :</strong> <span th:text="${name}">Nom</span></p>
+    <p><strong>Email :</strong> <span th:text="${email}">email</span></p>
+    <p><strong>Fournisseur (issuer) :</strong> <span th:text="${issuer}">issuer</span></p>
+
+    <h3>Claims de l’ID Token</h3>
+    <table>
+        <tr th:each="c : ${claims}">
+            <th th:text="${c.key}">clé</th>
+            <td th:text="${c.value}">valeur</td>
+        </tr>
+    </table>
+
+    <form th:action="@{/logout}" method="post">
+        <button type="submit" class="btn logout">Se déconnecter</button>
+    </form>
+</div>
+</body>
+</html>

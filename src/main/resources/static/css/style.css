@@ -1,0 +1,10 @@
+body { font-family: Arial, sans-serif; background: #f4f4f4; text-align: center; margin-top: 60px; }
+.box { background: #fff; padding: 25px; border-radius: 8px; width: 420px; margin: auto; box-shadow: 0 0 10px rgba(0,0,0,.1); }
+.btn { display: block; margin: 10px auto; padding: 10px 20px; border: none; border-radius: 5px; background: #2b5797; color: #fff; text-decoration: none; cursor: pointer; width: 240px; }
+.btn.google { background: #db4437; }
+.btn.keycloak { background: #4d4d4d; }
+.btn.logout { background: #c0392b; }
+img.avatar { border-radius: 50%; }
+p.error { color: red; } p.ok { color: green; }
+table { margin: 15px auto; border-collapse: collapse; font-size: 12px; text-align: left; max-width: 100%; word-break: break-all; }
+td, th { border: 1px solid #ddd; padding: 4px 8px; }

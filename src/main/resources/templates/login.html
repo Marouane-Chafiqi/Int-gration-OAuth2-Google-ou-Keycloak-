@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Connexion</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="box">
+    <h2>Connexion</h2>
+    <p th:if="${param.error}" class="error">Échec de l’authentification. Veuillez réessayer.</p>
+    <p th:if="${param.logout}" class="ok">Vous êtes déconnecté avec succès.</p>
+
+    <a th:each="r : ${registrations}"
+       th:href="@{'/oauth2/authorization/' + ${r.registrationId}}"
+       th:classappend="${r.registrationId}"
+       class="btn"
+       th:text="'Se connecter avec ' + ${r.clientName}">Se connecter</a>
+</div>
+</body>
+</html>

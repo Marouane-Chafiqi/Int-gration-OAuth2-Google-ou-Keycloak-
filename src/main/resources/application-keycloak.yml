@@ -1,0 +1,21 @@
+# Active avec :  mvn spring-boot:run -Dspring-boot.run.profiles=keycloak
+# Keycloak doit tourner AVANT l'application (port 8180, voir README.md)
+spring:
+  security:
+    oauth2:
+      client:
+        registration:
+          keycloak:
+            client-name: Keycloak
+            client-id: ${KEYCLOAK_CLIENT_ID:spring-oauth-client}
+            client-secret: ${KEYCLOAK_CLIENT_SECRET:CHANGE_ME}
+            authorization-grant-type: authorization_code
+            redirect-uri: "{baseUrl}/login/oauth2/code/keycloak"
+            scope:
+              - openid
+              - profile
+              - email
+        provider:
+          keycloak:
+            issuer-uri: http://localhost:8180/realms/ens-realm
+            user-name-attribute: preferred_username

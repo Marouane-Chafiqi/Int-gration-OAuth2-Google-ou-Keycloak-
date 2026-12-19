@@ -1,0 +1,21 @@
+server:
+  port: 8080
+
+spring:
+  thymeleaf:
+    cache: false
+  security:
+    oauth2:
+      client:
+        registration:
+          google:
+            # Mettre vos valeurs ici OU definir les variables d'environnement
+            # GOOGLE_CLIENT_ID et GOOGLE_CLIENT_SECRET (recommande : ne jamais commiter le secret)
+            client-id: ${GOOGLE_CLIENT_ID:CHANGE_ME}
+            client-secret: ${GOOGLE_CLIENT_SECRET:CHANGE_ME}
+            scope:
+              - openid
+              - profile
+              - email
+        # Pas de bloc "provider" pour Google : Spring Security le connait deja (CommonOAuth2Provider).
+        # Cela evite aussi un appel reseau au demarrage.

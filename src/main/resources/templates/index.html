@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Accueil</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="box">
+    <h2>Application OAuth2 / OpenID Connect</h2>
+    <p>Page publique. L’authentification est déléguée à un fournisseur d’identité externe.</p>
+    <a class="btn" th:href="@{/profile}">Voir mon profil (protégé)</a>
+</div>
+</body>
+</html>
